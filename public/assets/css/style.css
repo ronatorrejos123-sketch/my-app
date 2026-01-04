@@ -1,0 +1,57 @@
+:root {
+    --primary: #2563eb;
+    --secondary: #64748b;
+    --text-main: #1e293b;
+    --bg-main: #f8fafc;
+    
+    /* Responsive Font Sizes using clamp() */
+    --font-base: clamp(14px, 2.5vw, 18px);
+    --font-h1: clamp(24px, 5vw, 40px);
+    --font-h2: clamp(20px, 4vw, 32px);
+    
+    /* Responsive Spacing */
+    --padding-base: clamp(1rem, 3vw, 2.5rem);
+    --margin-base: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+body {
+    font-size: var(--font-base);
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    margin: 0;
+    line-height: 1.5;
+}
+
+h1 { font-size: var(--font-h1); margin-bottom: var(--margin-base); }
+h2 { font-size: var(--font-h2); margin-bottom: var(--margin-base); }
+
+.container {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--padding-base);
+}
+
+/* Flex & Grid Utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.grid { display: grid; gap: 1rem; }
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) {
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Touch Targets */
+button, .btn, a.nav-item {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+}
